@@ -2,7 +2,7 @@
 // Four suits are told apart by shape AND colour, never by text alone:
 // crimson diamond, teal delta, gold orb, violet box.
 export const SUITS = [
-  { id: 'diamond', name: 'Crimson Diamond', short: 'DIAMOND', glyph: '◆', color: '#d7263d', deep: '#8f1023', pale: '#ffe3e8', pattern: 'mandala', accent: '#ffb703' },
+  { id: 'diamond', name: 'Crimson Diamond', short: 'DIAMOND', glyph: '◆', color: '#d7263d', deep: '#8f1023', pale: '#ffe3e8', pattern: 'gem', accent: '#ffb703' },
   { id: 'delta', name: 'Teal Delta', short: 'DELTA', glyph: '▲', color: '#008f8c', deep: '#005f5d', pale: '#d8f6f2', pattern: 'stripes', accent: '#ffd23f' },
   { id: 'orb', name: 'Gold Orb', short: 'ORB', glyph: '●', color: '#f2a007', deep: '#9a6200', pale: '#fff0cf', pattern: 'sun', accent: '#d7263d' },
   { id: 'box', name: 'Violet Box', short: 'BOX', glyph: '■', color: '#7b2cbf', deep: '#4a148c', pale: '#efe0ff', pattern: 'waves', accent: '#2ec4b6' },

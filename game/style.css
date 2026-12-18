@@ -39,10 +39,10 @@ button:disabled { cursor: default; }
 .big-btn { font-size: 21px; padding: 14px 30px; border-radius: 16px; }
 
 /* title */
-.title-screen { align-items: center; text-align: center; padding-top: 8px; }
-.hero-kites { display: flex; gap: 30px; align-items: flex-start; height: 168px; margin-top: 0; }
+.title-screen { align-items: center; text-align: center; padding-top: 16px; }
+.hero-kites { display: flex; gap: 30px; align-items: flex-start; height: 160px; margin-top: 4px; }
 .hero-kite { position: relative; width: 112px; filter: drop-shadow(0 12px 10px rgba(20,60,110,.4)); }
-.hero-kite.mid { width: 134px; margin-top: -6px; }
+.hero-kite.mid { width: 130px; margin-top: 2px; }
 .hero-kite.left { transform: rotate(-7deg); } .hero-kite.right { transform: rotate(7deg); }
 .hero-tag { position: absolute; left: 50%; top: 48px; transform: translateX(-50%); background: #14202e; color: #fff;
   font-weight: 900; font-size: 20px; padding: 2px 12px; border-radius: 999px; border: 2px solid #fff; }
@@ -201,11 +201,14 @@ button:disabled { cursor: default; }
 /* banner + popups + confetti */
 /* Compact banner parked in the wind-strip band (y ~173-238) so the lane
    heads, all six lane kites and their maths boxes stay fully visible. */
-.banner { position: absolute; left: 50%; top: 25.6%; transform: translate(-50%,-50%); z-index: 20;
-  background: #d7263d; color: #fff; border: 4px solid #fff; border-radius: 16px; padding: 6px 26px; text-align: center; white-space: nowrap;
+.banner { position: absolute; left: 50%; top: 23.4%; transform: translate(-50%,-50%); z-index: 20;
+  background: #d7263d; color: #fff; border: 4px solid #fff; border-radius: 999px; padding: 4px 30px 6px; text-align: center; white-space: nowrap;
   box-shadow: 0 14px 36px rgba(0,0,0,.45); animation: bannerpop .35s cubic-bezier(.2,1.6,.4,1); pointer-events: none; }
-.banner b { font-size: 28px; display: block; letter-spacing: 1px; line-height: 1; }
-.banner span { font-size: 16px; font-weight: 800; }
+.banner b { font-size: 30px; display: inline; letter-spacing: 1px; line-height: 1; margin-right: 14px; }
+.banner span { font-size: 17px; font-weight: 800; vertical-align: 4px; }
+.ladder-string { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(20,32,46,.45)); }
+.badge-kite { width: 34px; height: 50px; }
 .banner.good { background: #067647; } .banner.gold { background: #b77900; } .banner.info { background: #123a7a; }
 @keyframes bannerpop { from { transform: translate(-50%,-50%) scale(.5); opacity: 0; } }
 .popup { position: absolute; z-index: 21; font-size: 34px; font-weight: 900; color: #067647;

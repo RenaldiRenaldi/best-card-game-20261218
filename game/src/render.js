@@ -12,6 +12,14 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 function patternArt(suit, uid) {
   const c = suit.color;
   const a = suit.accent;
+  if (suit.pattern === 'gem') {
+    // Faceted gem: hard triangular facets, nothing like the orb's sun rays.
+    return `<rect width="100" height="104" fill="${suit.deep}"/>
+      <polygon points="50,4 94,50 50,50" fill="${c}"/><polygon points="50,4 6,50 50,50" fill="#ff5a76"/>
+      <polygon points="6,50 50,100 50,50" fill="${c}"/><polygon points="94,50 50,100 50,50" fill="#a4133c"/>
+      <polygon points="50,22 72,50 50,78 28,50" fill="#fff7e6"/><polygon points="50,34 62,50 50,66 38,50" fill="${a}"/>
+      <polygon points="50,43 56,50 50,57 44,50" fill="${suit.deep}"/>`;
+  }
   if (suit.pattern === 'mandala') {
     let petals = '';
     for (let i = 0; i < 8; i++) petals += `<ellipse cx="50" cy="30" rx="7" ry="16" fill="${a}" opacity=".85" transform="rotate(${i * 45} 50 50)"/>`;
@@ -32,7 +40,7 @@ function patternArt(suit, uid) {
     const y = 14 + r * 16;
     waves += `<path d="M-5 ${y} Q 12 ${y - 11} 30 ${y} T 65 ${y} T 105 ${y}" fill="none" stroke="${r % 2 ? a : '#ffffff'}" stroke-width="5" opacity=".85"/>`;
   }
-  return `<rect width="100" height="104" fill="${c}"/>${waves}<rect x="38" y="38" width="24" height="24" fill="#fff7e6" transform="rotate(45 50 50)"/><rect x="44" y="44" width="12" height="12" fill="${suit.deep}" transform="rotate(45 50 50)"/>`;
+  return `<rect width="100" height="104" fill="${c}"/>${waves}<rect x="36" y="36" width="28" height="28" fill="#fff7e6"/><rect x="43" y="43" width="14" height="14" fill="${suit.deep}"/>`;
 }
 
 export function kiteSvg(card, cls = '', sway = 0) {
@@ -207,7 +215,7 @@ export function renderDuel(state) {
     </header>
 
     <div class="rival-row">
-      <div class="flyer-badge rival-badge" style="--flyer:${rival.color}"><span class="flyer-face">🪁</span><div><b>${esc(rival.name)}</b><small>${esc(rival.title)} · “${esc(rival.taunt)}”</small></div></div>
+      <div class="flyer-badge rival-badge" style="--flyer:${rival.color}"><span class="flyer-face">${kiteSvg({ uid: 7200 + state.festival, suit: state.festival % 4, height: 9, name: rival.name }, 'badge-kite')}</span><div><b>${esc(rival.name)}</b><small>${esc(rival.title)} · “${esc(rival.taunt)}”</small></div></div>
       <div class="rival-hand"><span class="hand-label">RIVAL HAND</span>${rivalHand || '<span class="hand-empty">no cards</span>'}</div>
       <div class="intent-badge ${state.intent.includes('CUT') ? 'danger' : ''}">👁 INTENT: ${esc(state.intent)}</div>
     </div>
@@ -215,9 +223,8 @@ export function renderDuel(state) {
     <div class="wind-banner">≋ WIND FAVOURS <b>${windLane.name}</b> <span class="wind-arrow">${state.wind === 2 ? '⬆' : '⬇'}</span> ${windLane.name} +2 · ${LANES[2 - state.wind].name} −2 · MID 0</div>
 
     <div class="lanes-wrap">
-      <div class="flyer you-flyer" title="You">🧑‍🎨</div>
       <div class="lanes">${lanes}</div>
-      <div class="flyer rival-flyer" title="${esc(rival.name)}">🎩</div>
+      ${ladder ? `<svg class="ladder-string" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polyline points="168,240 492,212 818,188" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/><polyline points="168,240 492,212 818,188" fill="none" stroke="#14202e" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><circle cx="168" cy="240" r="9" fill="#ffd23f" stroke="#14202e" stroke-width="3"/><circle cx="492" cy="212" r="9" fill="#ffd23f" stroke="#14202e" stroke-width="3"/><circle cx="818" cy="188" r="9" fill="#ffd23f" stroke="#14202e" stroke-width="3"/></svg>` : ''}
       ${ladder ? `<div class="ladder-banner you">🪜 YOUR LADDER ${ladder.heights.join(' < ')} — +${state.relics.includes('ladderkite') ? 9 : 6} at gust end!</div>` : ''}
       ${rivalLadder ? `<div class="ladder-banner rival">🪜 RIVAL LADDER ${rivalLadder.heights.join(' < ')} — cut it or lose 6!</div>` : ''}
     </div>
@@ -226,7 +233,7 @@ export function renderDuel(state) {
     <div class="rule-strip">✂ BEAT THEIR KITE BY 3 TO CUT THE STRING · +5 &nbsp;|&nbsp; 🪜 LADDER SAME SUIT ASCENDING +6 &nbsp;|&nbsp; FIRST TO ${TARGET} WINS</div>
 
     <div class="player-row">
-      <div class="player-side"><div class="flyer-badge you-badge"><span class="flyer-face">🧑‍🎨</span><div><b>YOU</b><small>deck ${state.deck.length} · discard ${state.discard.length}</small></div></div>
+      <div class="player-side"><div class="flyer-badge you-badge"><span class="flyer-face">${kiteSvg({ uid: 7299, suit: 2, height: 9, name: 'You' }, 'badge-kite')}</span><div><b>YOU</b><small>deck ${state.deck.length} · discard ${state.discard.length}</small></div></div>
       <div class="relics">${relics}</div></div>
       <div class="hand">${hand}</div>
       <div class="player-actions">
