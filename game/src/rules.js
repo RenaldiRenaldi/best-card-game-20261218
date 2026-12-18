@@ -36,7 +36,8 @@ export function ladderPoints(state, who) {
   return who === 'you' && state.relics.includes('ladderkite') ? LADDER_POINTS + 3 : LADDER_POINTS;
 }
 
-// Score a finished gust: each lane's higher effective height scores the
+// Score a finished gust (after both flyers played 3 cards): each lane's
+// higher effective height scores the
 // difference; ties score nothing (unless Steady Hand). Ladders add on top.
 // Returns a list of human-readable scoring lines for the banner/log.
 export function scoreGust(state) {

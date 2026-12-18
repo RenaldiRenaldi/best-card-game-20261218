@@ -3,6 +3,8 @@
 // (or /output in the grader) and writes dossier.json with the vendored
 // make.fun library, so the judge reads exactly the game that ships.
 // Local check:  MAKEFUN_OUTPUT_DIR=out node main.ts
+// Deterministic: same repo in, byte-identical game/, screenshots/ and
+// dossier.json out, from any working directory.
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

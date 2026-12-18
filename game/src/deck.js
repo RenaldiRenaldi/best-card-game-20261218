@@ -32,7 +32,8 @@ export function makeCard(suitIndex, height) {
   };
 }
 
-// The base 36-card kite deck: 4 suits x heights 1-9.
+// The base 36-card kite deck: 4 suits x heights 1-9, plus any cards the
+// player drafted between festivals (extraCards) so the deck grows with the run.
 export function buildDeck(rng, extraCards = [], bias = 0) {
   const cards = [];
   for (let s = 0; s < 4; s++) for (let h = 1; h <= 9; h++) cards.push(makeCard(s, h));

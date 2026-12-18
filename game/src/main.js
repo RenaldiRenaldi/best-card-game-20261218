@@ -2,7 +2,7 @@
 // cuts, scoring, draft + relics, results ledger. Rendering lives in
 // render.js, rules in rules.js, the rival brain in ai.js.
 import { RIVALS, RELICS, LANES, TARGET, PLAYS_PER_GUST } from './config.js';
-import { makeRng, buildDeck, drawCards, shuffle } from './deck.js';
+import { makeRng, buildDeck, drawCards, shuffle, makeCard } from './deck.js';
 import { effectiveHeight, wouldCut, cutPoints, scoreGust, ladderOf } from './rules.js';
 import { planRivalMove, intentText } from './ai.js';
 import { render } from './render.js';
@@ -208,12 +208,8 @@ function openDraft() {
   state.draftPick = null;
   state.relicPick = null;
   const suits = shuffle(state.rng, [0, 1, 2, 3]).slice(0, 3);
-  state.draftCards = suits.map((suit) => ({ uid: 5000 + Math.floor(state.rng() * 4000), suit, height: 6 + Math.floor(state.rng() * 4), name: '' }));
-  // Name drafted cards properly through the deck factory naming.
-  state.draftCards = state.draftCards.map((c) => {
-    const named = buildDeck(state.rng, [c]).find((x) => x.suit === c.suit && x.height === c.height);
-    return named;
-  });
+  // Draft offers are tall kites (6-9) in three different suits: a real choice.
+  state.draftCards = suits.map((suit) => makeCard(suit, 6 + Math.floor(state.rng() * 4)));
   const unowned = RELICS.filter((r) => !state.relics.includes(r.id));
   state.draftRelics = shuffle(state.rng, unowned).slice(0, 2);
   sfx.draft();

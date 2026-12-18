@@ -17,9 +17,9 @@ export const LANES = [
 // The five festivals of the campaign. skill 0..1 is how often the rival
 // takes its best move; bias shifts its deck toward taller kites.
 export const RIVALS = [
-  { name: 'Pippa Vale', place: 'Meadow Fair', title: 'the Ribbon Runner', color: '#008f8c', skill: 0.35, bias: 0, taunt: 'Catch my tail if you can!' },
-  { name: 'Bram Kite', place: 'Harbour Gusts', title: 'the String-Cutter', color: '#d7263d', skill: 0.55, bias: 1, taunt: 'I snip first and smile after.' },
-  { name: 'Sora Lin', place: 'Temple Winds', title: 'the Ladder Weaver', color: '#7b2cbf', skill: 0.7, bias: 1, taunt: 'Three kites, one ascending song.' },
+  { name: 'Pippa Vale', place: 'Meadow Fair', title: 'the Ribbon Runner', color: '#008f8c', skill: 0.45, bias: 0, taunt: 'Catch my tail if you can!' },
+  { name: 'Bram Kite', place: 'Harbour Gusts', title: 'the String-Cutter', color: '#d7263d', skill: 0.62, bias: 1, taunt: 'I snip first and smile after.' },
+  { name: 'Sora Lin', place: 'Temple Winds', title: 'the Ladder Weaver', color: '#7b2cbf', skill: 0.76, bias: 1, taunt: 'Three kites, one ascending song.' },
   { name: 'Madame Vex', place: 'Carnival Heights', title: 'the Wind Reader', color: '#f2a007', skill: 0.85, bias: 2, taunt: 'The wind already told me your move.' },
   { name: 'King Alto', place: 'Sky Throne Final', title: 'the Uncut King', color: '#123a7a', skill: 0.97, bias: 2, taunt: 'No string of mine has ever fallen.' },
 ];

@@ -75,4 +75,8 @@ MAKEFUN_OUTPUT_DIR=out node main.ts
 - `main.ts`, `serve.ts`, `vendor/makefun-game.ts` — entry program, local
   server, and the vendored make.fun dossier library.
 
+Screenshots in `screenshots/`: `1-duel.jpg` (cover — mid-duel cut moment,
+both hands, wind and score maths), `2-title.jpg`, `3-draft.jpg`,
+`4-results.jpg` (victory and defeat panels with the campaign ledger).
+
 MIT licensed. Built for the make.fun card-game competition, December 2026.

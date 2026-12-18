@@ -16,9 +16,9 @@ export function attachInput(stage, actions) {
     else if (key === 'q') actions.lane(0);
     else if (key === 'w') actions.lane(1);
     else if (key === 'e') actions.lane(2);
-    else if (key === 'arrowleft') actions.lane(0);
-    else if (key === 'arrowup') actions.lane(1);
-    else if (key === 'arrowright') actions.lane(2);
+    else if (key === 'arrowleft') { event.preventDefault(); actions.lane(0); }
+    else if (key === 'arrowup') { event.preventDefault(); actions.lane(1); }
+    else if (key === 'arrowright') { event.preventDefault(); actions.lane(2); }
     else if (key === ' ' || key === 'enter') { event.preventDefault(); actions.continue(); }
     else if (key === 'r') actions.restart();
     else if (key === 'm') actions.mute();

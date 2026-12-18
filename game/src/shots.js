@@ -37,8 +37,8 @@ export function applyShot(state, name) {
     state.intent = '⚠ holds a CUT aimed at MID!';
     state.plan = { handIndex: 0, lane: 1, card: state.rivalHand[0] };
     state.message = 'Your crimson ladder 3 < 5 < 7 is flying! Sora threatens a cut in MID — block her or score first.';
-    state.banner = { kind: 'good', title: '✂ STRING CUT! +5', sub: '9 beats 6 by 3 in HIGH — her gold kite falls!' };
-    state.popups = [{ text: '+5 CUT!', kind: 'gold', x: 63, y: 30 }];
+    state.banner = { kind: 'good', title: '✂ CUT! +5', sub: '9 beats 6 by 3 in HIGH — her gold kite falls!' };
+    state.popups = [];
     state.deck = new Array(17).fill(null);
     state.discard = new Array(6).fill(null);
     return;
@@ -52,7 +52,7 @@ export function applyShot(state, name) {
     state.draftCards = [C(2, 9), C(0, 8), C(1, 7)];
     state.draftRelics = [RELICS.find((r) => r.id === 'tailwind'), RELICS.find((r) => r.id === 'ladderkite')];
     state.draftPick = 0;
-    state.relicPick = null;
+    state.relicPick = 0;
     return;
   }
   if (name === 'results') {

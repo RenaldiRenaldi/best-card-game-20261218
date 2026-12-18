@@ -1,6 +1,7 @@
 // KITEFALL local static server (Node 22+, standard library only).
 // `node serve.ts` serves game/ on http://localhost:8080 so the entry can
 // be played in a desktop browser with no build step and no network.
+// Refuses paths outside game/; sends no-store so edits show on reload.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';

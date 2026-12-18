@@ -1,5 +1,6 @@
 // KITEFALL — tiny WebAudio synth: string plucks, wind, cut snap, fanfare.
 // No audio files, no network. Starts on first user gesture; M mutes.
+// Pitch rises with card height, so a tall kite literally sounds taller.
 let ctx = null;
 let muted = false;
 

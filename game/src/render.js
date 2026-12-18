@@ -179,7 +179,7 @@ export function renderDuel(state) {
       vs = `<span class="vs-badge ${a > b ? 'winning' : a < b ? 'losing' : ''}">${a} — ${b}</span>`;
     }
     return `<div class="lane ${state.wind === i ? 'windy' : ''} ${state.selected !== null && state.phase === 'play' ? 'targetable' : ''}" data-action="lane" data-index="${i}">
-      <div class="lane-head"><b>${lane.name}</b>${badge}<small>${lane.key} · ${lane.hint}</small></div>
+      <div class="lane-head"><b>${lane.name}</b>${badge}<small class="lane-key">${lane.key}</small></div>
       ${laneKite(state, i, 'rival')}
       <div class="lane-mid">${vs}</div>
       ${laneKite(state, i, 'you')}
@@ -212,7 +212,7 @@ export function renderDuel(state) {
       <div class="intent-badge ${state.intent.includes('CUT') ? 'danger' : ''}">👁 INTENT: ${esc(state.intent)}</div>
     </div>
 
-    <div class="wind-banner">💨 WIND FAVOURS <b>${windLane.name}</b> <span class="wind-arrow">${state.wind === 2 ? '⬆' : '⬇'}</span> ${windLane.name} +2 · ${LANES[2 - state.wind].name} −2 · MID 0</div>
+    <div class="wind-banner">≋ WIND FAVOURS <b>${windLane.name}</b> <span class="wind-arrow">${state.wind === 2 ? '⬆' : '⬇'}</span> ${windLane.name} +2 · ${LANES[2 - state.wind].name} −2 · MID 0</div>
 
     <div class="lanes-wrap">
       <div class="flyer you-flyer" title="You">🧑‍🎨</div>

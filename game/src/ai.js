@@ -16,7 +16,7 @@ function rateMove(state, card, lane) {
     score += (eff - foeEff) * 1.4; // contest lanes it can win
     if (eff === foeEff) score -= 1;
   } else {
-    score += 2.5; // claiming empty sky scores at gust end
+    score += 2.5 + Math.max(0, eff - 6) * 0.4; // claiming empty sky scores at gust end
   }
   if (own) score -= 3; // replacing its own kite wastes the old one
   // Ladder weaving: same suit as its other lanes, ascending toward HIGH.
