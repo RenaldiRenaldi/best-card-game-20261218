@@ -185,29 +185,36 @@ button:disabled { cursor: default; }
 .card-height { font-size: 32px; line-height: 1; color: var(--deep); }
 .card-glyph { font-size: 25px; color: var(--suit); }
 .card-kite { width: 56px; margin: -2px auto 0; }
-.card-name { font-weight: 900; font-size: 13.5px; line-height: 1.1; white-space: nowrap; }
-.card-suit { font-size: 10.5px; font-weight: 900; letter-spacing: .4px; color: var(--deep); white-space: nowrap; }
-.lane-key { background: #14202e; color: #fff; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; }
+.card-name { font-weight: 900; font-size: 13.5px; line-height: 1.1; white-space: nowrap; max-width: 100%; }
+.card-name.name-long { font-size: 11.5px; }
+.card-name.name-xl { font-size: 10px; }
+.card-suit { font-size: 8.6px; font-weight: 900; letter-spacing: 0; color: var(--deep); white-space: nowrap; max-width: 100%; }
+.lane-head small.lane-key { background: #14202e; color: #fff; width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; font-size: 13px; }
 .card-pips { font-size: 8px; letter-spacing: 2px; color: var(--suit); height: 10px; }
 .card-key { position: absolute; top: -11px; left: -9px; width: 27px; height: 27px; border-radius: 50%;
   background: #14202e; color: #fff; font-weight: 900; display: grid; place-items: center; border: 2.5px solid #fff; font-size: 15px; }
 .card.draft-card { width: 158px; padding: 8px 10px; }
 .card.draft-card .card-kite { width: 84px; }
 .card.draft-card .card-height { font-size: 42px; } .card.draft-card .card-name { font-size: 16.5px; }
+.card.draft-card .card-suit { font-size: 10.5px; letter-spacing: .4px; }
 
 /* banner + popups + confetti */
-.banner { position: absolute; left: 50%; top: 32.5%; transform: translate(-50%,-50%) rotate(-2deg); z-index: 20;
-  background: #d7263d; color: #fff; border: 5px solid #fff; border-radius: 20px; padding: 9px 30px; text-align: center; white-space: nowrap;
-  box-shadow: 0 18px 44px rgba(0,0,0,.45); animation: bannerpop .35s cubic-bezier(.2,1.6,.4,1); pointer-events: none; }
-.banner b { font-size: 37px; display: block; letter-spacing: 1px; line-height: 1; }
-.banner span { font-size: 20px; font-weight: 800; }
+/* Compact banner parked in the wind-strip band (y ~173-238) so the lane
+   heads, all six lane kites and their maths boxes stay fully visible. */
+.banner { position: absolute; left: 50%; top: 25.6%; transform: translate(-50%,-50%); z-index: 20;
+  background: #d7263d; color: #fff; border: 4px solid #fff; border-radius: 16px; padding: 6px 26px; text-align: center; white-space: nowrap;
+  box-shadow: 0 14px 36px rgba(0,0,0,.45); animation: bannerpop .35s cubic-bezier(.2,1.6,.4,1); pointer-events: none; }
+.banner b { font-size: 28px; display: block; letter-spacing: 1px; line-height: 1; }
+.banner span { font-size: 16px; font-weight: 800; }
 .banner.good { background: #067647; } .banner.gold { background: #b77900; } .banner.info { background: #123a7a; }
-@keyframes bannerpop { from { transform: translate(-50%,-50%) scale(.5) rotate(3deg); opacity: 0; } }
+@keyframes bannerpop { from { transform: translate(-50%,-50%) scale(.5); opacity: 0; } }
 .popup { position: absolute; z-index: 21; font-size: 34px; font-weight: 900; color: #067647;
   text-shadow: 0 2px 0 #fff, 0 4px 10px rgba(0,0,0,.3); animation: popuprise 1.4s ease-out forwards; pointer-events: none; }
 .popup.bad { color: #b42318; } .popup.gold { color: #b77900; }
 @keyframes popuprise { from { transform: translateY(16px) scale(.7); opacity: 0; } 25% { opacity: 1; } to { transform: translateY(-52px) scale(1.15); opacity: 0; } }
-.confetti-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 25; }
+/* Behind every panel and text block (still above the sky decor), so falling
+   pieces never cover the ledger, headlines or buttons. */
+.confetti-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
 .confetti { position: absolute; top: -24px; width: 13px; height: 22px; border-radius: 3px; animation: confettifall 2.6s ease-in forwards; }
 @keyframes confettifall { to { transform: translateY(860px) rotate(720deg); opacity: .7; } }
 

@@ -60,7 +60,7 @@ export function cardHtml(card, opts = {}) {
   return `<button class="card ${opts.cls || ''} ${opts.selected ? 'selected' : ''}" data-action="${opts.action || ''}" data-index="${opts.index ?? ''}" style="--suit:${suit.color};--deep:${suit.deep};--pale:${suit.pale}" ${opts.disabled ? 'disabled' : ''} aria-label="${esc(card.name)}, height ${card.height}">
     <span class="card-top"><b class="card-height">${card.height}</b><span class="card-glyph">${suit.glyph}</span></span>
     ${kiteSvg(card, 'card-kite', opts.sway || 0)}
-    <span class="card-name">${esc(card.name)}</span>
+    <span class="card-name${card.name.length >= 16 ? ' name-xl' : card.name.length >= 13 ? ' name-long' : ''}">${esc(card.name)}</span>
     <span class="card-suit">${suit.glyph} ${suit.short} · HEIGHT ${card.height}</span>
     <span class="card-pips">${pips}</span>
     ${opts.key ? `<span class="card-key">${opts.key}</span>` : ''}
