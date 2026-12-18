@@ -2,7 +2,7 @@
 // cards, the duel table, title, draft and results screens. Pure functions
 // of state; input.js turns clicks/keys into actions via data attributes.
 import { SUITS, LANES, RIVALS, RELICS, TARGET, PLAYS_PER_GUST } from './config.js';
-import { windBonus, effectiveHeight, ladderOf } from './rules.js';
+import { windBonus, effectiveHeight, ladderOf, wouldCut, cutPoints, ladderPoints } from './rules.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -186,6 +186,26 @@ export function renderDuel(state) {
       const b = effectiveHeight(state, theirs, i, 'rival');
       vs = `<span class="vs-badge ${a > b ? 'winning' : a < b ? 'losing' : ''}">${a} — ${b}</span>`;
     }
+    // Decision forecast: with a card selected, every lane badge previews
+    // exactly what playing it there does — cut, lane win, ladder formed or
+    // broken — so the trade-off is readable before committing.
+    const picked = state.phase === 'play' && state.selected !== null ? state.hand[state.selected] : null;
+    if (picked) {
+      const eff = effectiveHeight(state, picked, i, 'you');
+      const foeEff = theirs ? effectiveHeight(state, theirs, i, 'rival') : null;
+      const simulated = state.lanes.map((l, j) => (j === i ? { you: picked, rival: l.rival } : l));
+      const ladderAfter = ladderOf(simulated, 'you');
+      let outcome;
+      let cls = 'preview';
+      if (wouldCut(state, picked, i, 'you')) { outcome = `✂ CUT +${cutPoints(state, 'you')}`; cls += ' cut'; }
+      else if (foeEff === null) { outcome = `unopposed +${Math.max(1, eff - 4)}`; cls += ' winning'; }
+      else if (eff > foeEff) { outcome = `wins lane +${eff - foeEff}`; cls += ' winning'; }
+      else if (eff === foeEff) outcome = 'ties lane';
+      else { outcome = `loses lane −${foeEff - eff}`; cls += ' losing'; }
+      if (ladderAfter && !ladder) outcome += ` · 🪜 LADDER +${ladderPoints(state, 'you')}`;
+      else if (ladder && !ladderAfter) outcome += ' · ⚠ breaks ladder';
+      vs = `<span class="vs-badge ${cls}">▶ ${eff}${foeEff === null ? '' : ` vs ${foeEff}`} · ${outcome}</span>`;
+    }
     return `<div class="lane ${state.wind === i ? 'windy' : ''} ${state.selected !== null && state.phase === 'play' ? 'targetable' : ''}" data-action="lane" data-index="${i}">
       <div class="lane-head"><b>${lane.name}</b>${badge}<small class="lane-key">${lane.key}</small></div>
       ${laneKite(state, i, 'rival')}
@@ -239,7 +259,7 @@ export function renderDuel(state) {
       <div class="player-actions">
         ${state.phase === 'gustEnd' ? '<button class="btn primary big-btn" data-action="continue">Score the gust ▶</button>' : ''}
         ${state.phase === 'festivalEnd' ? `<button class="btn primary big-btn" data-action="continue">${state.festivalWon ? 'Draft & relic ▶' : 'See results ▶'}</button>` : ''}
-        <p class="hint">${state.phase === 'play' ? (state.selected === null ? 'Pick a kite card (1–6), then a lane (Q W E).' : 'Now click a lane — or press Q / W / E.') : 'Space to continue'}</p>
+        <p class="hint">${state.phase === 'play' ? (state.selected === null ? 'Pick a kite card (1–6) — lane badges then preview every result.' : 'Lane badges preview the result. Click a lane — or press Q / W / E.') : 'Space to continue'}</p>
       </div>
     </div>
 
@@ -304,7 +324,7 @@ export function renderResults(state) {
     <div class="results-panels">
       <div class="result-panel victory ${wins ? '' : 'dim'}">
         <div class="result-kite champion">${kiteSvg(champion, 'result-svg', 0.5)}</div>
-        <h3>★ VICTORY</h3><p>Champion kite still flying.<br>First to ${TARGET} — the crowd keeps your ribbon.</p>
+        <h3>★ BEST WIN</h3><p>Champion kite still flying.<br>First to ${TARGET} — the crowd keeps your ribbon.</p>
         <b class="result-score">${state.bestWin ? `${state.bestWin.you} — ${state.bestWin.rival}` : '—'}</b>
       </div>
       <div class="ledger-panel">
@@ -314,7 +334,7 @@ export function renderResults(state) {
       </div>
       <div class="result-panel defeat ${losses ? '' : 'dim'}">
         <div class="result-kite fallen">${kiteSvg(fallen, 'result-svg', 0)}</div>
-        <h3>✂ DEFEAT</h3><p>Cut kite spiralling down.<br>The rival reached ${TARGET} first — fly again.</p>
+        <h3>✂ HARDEST LOSS</h3><p>Cut kite spiralling down.<br>The rival reached ${TARGET} first — fly again.</p>
         <b class="result-score">${state.worstLoss ? `${state.worstLoss.you} — ${state.worstLoss.rival}` : '—'}</b>
       </div>
     </div>

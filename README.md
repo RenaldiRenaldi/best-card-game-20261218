@@ -26,6 +26,9 @@ LOW, MID and HIGH sky, read the wind, and cut your rival's string.
   **ladder: +6**.
 - **Intent:** the rival's next move is badged before you play
   ("holds a CUT aimed at MID!") — block it, bait it, or cut first.
+- **Forecast:** select a card and every lane badge previews the exact
+  result of playing it there — cut, lane win, ladder formed or broken —
+  so each play is a readable trade-off, never a guess.
 - **Campaign:** first to **30** wins a festival. Win 5 festivals against
   Pippa Vale, Bram Kite, Sora Lin, Madame Vex and King Alto. Between
   festivals draft **1 of 3** cards into your deck and take a
@@ -33,7 +36,7 @@ LOW, MID and HIGH sky, read the wind, and cut your rival's string.
   second gust, steady hand).
 
 The deck is 36 illustrated kites: 4 suits told apart by shape *and* colour —
-crimson diamond ◆ (mandala), teal delta ▲ (stripes), gold orb ● (sun rays),
+crimson diamond ◆ (faceted gem), teal delta ▲ (stripes), gold orb ● (sun rays),
 violet box ■ (waves) — heights 1–9, all art procedural SVG, no image files.
 
 ## Controls

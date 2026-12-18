@@ -44,8 +44,8 @@ button:disabled { cursor: default; }
 .hero-kite { position: relative; width: 112px; filter: drop-shadow(0 12px 10px rgba(20,60,110,.4)); }
 .hero-kite.mid { width: 130px; margin-top: 2px; }
 .hero-kite.left { transform: rotate(-7deg); } .hero-kite.right { transform: rotate(7deg); }
-.hero-tag { position: absolute; left: 50%; top: 48px; transform: translateX(-50%); background: #14202e; color: #fff;
-  font-weight: 900; font-size: 20px; padding: 2px 12px; border-radius: 999px; border: 2px solid #fff; }
+.hero-tag { position: absolute; left: 50%; top: 112px; transform: translateX(-50%); background: #14202e; color: #fff;
+  font-weight: 900; font-size: 17px; padding: 1px 10px; border-radius: 999px; border: 2px solid #fff; }
 .game-title { font-size: 104px; line-height: .95; letter-spacing: 4px; font-weight: 900; color: #fff;
   text-shadow: 0 4px 0 #14202e, 0 9px 0 rgba(20,32,46,.35), 0 14px 28px rgba(10,50,100,.45); margin-top: -34px; position: relative; z-index: 3; }
 .game-title span { color: #ffd23f; }
@@ -112,7 +112,7 @@ button:disabled { cursor: default; }
 .mini-card b { font-size: 21px; } .mini-card > span { color: var(--suit); font-size: 18px; margin-left: 3px; }
 .mini-kite { width: 34px; margin: 0 auto; animation: none; }
 .mini-card.planned { outline: 4px solid #d7263d; transform: translateY(-5px) rotate(-2deg); background: #fff; }
-.planned-tag { position: absolute; top: -12px; right: -10px; background: #d7263d; color: #fff; font-style: normal;
+.planned-tag { position: absolute; top: 34px; right: -14px; background: #d7263d; color: #fff; font-style: normal;
   font-weight: 900; font-size: 11px; padding: 2px 7px; border-radius: 999px; border: 2px solid #fff; }
 .intent-badge { background: #14202e; color: #ffd23f; font-weight: 900; font-size: 16.5px;
   padding: 10px 16px; border-radius: 12px; border: 3px solid #ffd23f; max-width: 380px; }
@@ -152,6 +152,9 @@ button:disabled { cursor: default; }
 .lane-mid { display: flex; justify-content: center; height: 30px; align-items: center; }
 .vs-badge { background: #14202e; color: #fff; font-weight: 900; font-size: 17px; padding: 2px 16px; border-radius: 999px; border: 2px solid #fff; }
 .vs-badge.winning { background: #067647; } .vs-badge.losing { background: #b42318; }
+.vs-badge.preview { font-size: 14.5px; padding: 3px 12px; white-space: nowrap; background: #123a7a; }
+.vs-badge.preview.winning { background: #067647; } .vs-badge.preview.losing { background: #b42318; }
+.vs-badge.preview.cut { background: #067647; outline: 3px solid #ffd23f; font-size: 15.5px; }
 .flyer { position: absolute; bottom: -6px; font-size: 46px; z-index: 3; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); }
 .you-flyer { left: 6px; } .rival-flyer { right: 6px; top: 2px; bottom: auto; }
 .ladder-banner { position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; font-weight: 900; font-size: 18px;
@@ -251,7 +254,7 @@ button:disabled { cursor: default; }
 .result-panel.defeat { background: linear-gradient(180deg, #ffe9ec, #ffd9de); }
 .result-panel.dim { opacity: .62; filter: saturate(.5); }
 .result-panel h3 { font-size: 34px; letter-spacing: 1px; }
-.result-panel.victory h3 { color: #067647; } .result-panel.defeat h3 { color: #b42318; }
+.result-panel.victory h3 { color: #067647; } .result-panel.defeat h3 { color: #b42318; font-size: 29px; white-space: nowrap; }
 .result-panel p { font-size: 16.5px; font-weight: 700; line-height: 1.4; margin: 6px 0; }
 .result-kite { width: 128px; margin: 0 auto; }
 .result-kite.fallen { transform: rotate(158deg) translateY(6px); filter: saturate(.55); }
